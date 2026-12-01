@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "Deepplanting-MHS": {
+      "type": "streamable-http",
+      "url": "https://www.deepplanting.com/entrance/mhs/mcp"
+    }
+  }
+}
