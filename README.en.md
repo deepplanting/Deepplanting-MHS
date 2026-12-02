@@ -12,6 +12,8 @@ When the user asks to connect MHS, read the docs and try adding the connector yo
 
 If you cannot complete the setup, explain which step is blocked and ask the user to complete that step. If the client has no way to add the connector or lacks OAuth support, explain the limitation.
 
+If MHS or its tools are missing after setup succeeds, ask the user to quit and restart the client. Refresh the tool list after restart, then resume authorization or verify the connection with `list_devices`.
+
 ## Choose a client
 
 | Client | Guide |
