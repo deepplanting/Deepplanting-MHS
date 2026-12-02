@@ -6,6 +6,12 @@
 
 Connect MHS to your AI client to list greenhouse devices you can access, query sensor history, and export CSV files.
 
+## Setup order for agents
+
+When the user asks to connect MHS, read the docs and try adding the connector yourself using the guide for the current client. Reuse an existing connection with the same URL when available. After saving, start OAuth and open the MHS sign-in page if the client supports it. The user completes phone verification on that page. After authorization, call `list_devices` to verify the connection.
+
+If you cannot complete the setup, explain which step is blocked and ask the user to complete that step. If the client has no way to add the connector or lacks OAuth support, explain the limitation.
+
 ## Choose a client
 
 | Client | Guide |
