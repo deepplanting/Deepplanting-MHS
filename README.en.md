@@ -24,6 +24,8 @@ In Codex Desktop, you can also add the server URL in MCP settings, select **Stre
 
 ## QwenWork
 
+Desktop connectivity and tool calls have been verified. QwenWork's public help does not document a custom remote MCP setup for the web app. [Desktop setup and web status](clients/qwenwork.md)
+
 Go to **Extensions → Connectors → Add → Paste JSON configuration** and import [qwenwork.json](clients/qwenwork.json).
 
 ```json
@@ -45,7 +47,11 @@ Open MCP Service Management, add the [WorkBuddy JSON configuration](clients/work
 
 ## Manual configuration
 
+For DouBaoWork on Windows, see the [desktop setup guide](clients/doubao.md) (in Chinese). OAuth discovery and sample loopback registrations were verified on the server. End-to-end client setup is pending.
+
 For another client that supports remote MCP, use these settings. The client's OAuth redirect URI must match a rule supported by MHS.
+
+Use [endpoints.json](endpoints.json) as the canonical source for service settings. QwenWork uses `streamable-http`, WorkBuddy uses `streamableHttp`, and DouBaoWork labels the same transport `HTTP`. [Client prerequisites](docs/compatibility.md#接入前置条件)
 
 | Setting | Value |
 | --- | --- |
@@ -61,6 +67,8 @@ On the MHS sign-in page, use the phone number linked to your greenhouse platform
 
 > Call the MHS `list_devices` tool and show the greenhouse controllers I can access.
 
-If the list is empty, check that your account owns a device or has shared access to a device, greenhouse unit, or project. If you receive `invalid_redirect_uri`, send the MHS administrator your client name, version, and complete redirect URI.
+If the list is empty, check that you signed in to the intended greenhouse platform account and have access to the devices. Use `list_project_inventory` to list accessible projects and pass a `project_id` to list accessible greenhouse units. If you receive `invalid_redirect_uri`, send the MHS administrator your client name, version, and complete redirect URI.
+
+Use the [acceptance checks](docs/tools.md#接入验收) to distinguish an empty result from a tool failure. See [existing connections](docs/troubleshooting.md#迁移与去重) if the URL is already configured.
 
 Enter your verification code only on the MHS sign-in page. Keep verification codes, access tokens, and exported sensor data out of public configurations and issue reports.

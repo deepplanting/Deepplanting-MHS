@@ -11,20 +11,19 @@
 | 客户端 | 指南 |
 | --- | --- |
 | Codex | [接入指南](clients/codex.md) |
-| QwenWork（千问办公） | [接入指南](#qwenwork) |
+| QwenWork（千问办公） | [接入指南](clients/qwenwork.md) |
 | WorkBuddy | [接入指南](clients/workbuddy.md) |
+| 豆包工作 | [桌面接入指南](clients/doubao.md)，端到端待验收 |
 
 ### QwenWork
 
-1. 打开「扩展 → 连接器 → 添加 → 粘贴 JSON 配置」。
-2. 粘贴 [qwenwork.json](clients/qwenwork.json) 的完整内容，点击「导入」。
-3. 在 MHS 连接器中发起授权。若客户端要求选择认证方式，选 OAuth；若要求填写 scope，填 `mhs:read`。
-
-MHS 公网已验证 QwenWork 的动态端口注册及登录页。用户已在 QwenWork 桌面连接 MHS 并成功调用工具。JSON 导入是否自动发起 OAuth 待确认。 [QwenWork 官方导入说明](https://help.aliyun.com/zh/qwenwork/qw-connectors-1)
+桌面端已实测连接和调用工具。公开帮助文档暂未列出网页版自定义 MCP 入口。 [桌面与网页端接入说明](clients/qwenwork.md) · [桌面端 JSON 配置](clients/qwenwork.json)
 
 ### 手动添加
 
 支持远程 MCP 的其他客户端可尝试使用以下参数。客户端需要支持 Streamable HTTP 和 OAuth，回调地址也需符合 MHS 的允许规则。
+
+机器可读参数以 [endpoints.json](endpoints.json) 为准。千问的 `streamable-http`、WorkBuddy 的 `streamableHttp` 和豆包工作的 `HTTP` 均指 Streamable HTTP。[客户端前置条件](docs/compatibility.md#接入前置条件)
 
 | 选项 | 值 |
 | --- | --- |
@@ -40,6 +39,6 @@ MHS 公网已验证 QwenWork 的动态端口注册及登录页。用户已在 Qw
 
 > 请调用 MHS 的 `list_devices`，列出我有权限的温室控制器。
 
-如果列表为空，检查温室平台上该账号是否已绑定设备，或是否已有设备、单元或项目的共享权限。如果收到 `invalid_redirect_uri`，请把客户端名称、版本和完整回调地址发给 MHS 管理员。
+按[接入验收](docs/tools.md#接入验收)区分成功、空列表和调用失败。已有同地址的连接时，见[迁移与去重](docs/troubleshooting.md#迁移与去重)。
 
 只在 MHS 登录页填写验证码。公开配置和问题反馈中请勿附带验证码、访问令牌或传感器数据。

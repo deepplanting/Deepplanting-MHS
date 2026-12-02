@@ -1,0 +1,10 @@
+{
+  "name": "Deepplanting-MHS",
+  "transport": "streamable-http",
+  "url": "https://www.deepplanting.com/entrance/mhs/mcp",
+  "auth": "oauth2",
+  "scope": "mhs:read",
+  "authorization_server": "https://www.deepplanting.com/entrance/mhs",
+  "registration_endpoint": "https://www.deepplanting.com/entrance/mhs/oauth/register",
+  "verified_at": "2026-12-02"
+}
