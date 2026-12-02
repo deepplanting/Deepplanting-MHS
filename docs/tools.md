@@ -25,6 +25,54 @@
 2. 调用 `list_devices`。当 `ok: true` 且 `data.devices` 为数组时，设备列表调用成功。每条设备记录可用 `device_id` 继续查询。第一页为空且 `data.next_cursor` 为空，表示当前账号没有可见设备。返回游标时，传入该值继续查询。
 3. MCP `isError: true`、MHS `ok: false` 或缺少 `data.devices` 数组均未通过设备列表验收。优先读取 `structuredContent`，客户端仅展示文本时读取其中的 JSON。按[错误码表](troubleshooting.md)定位失败阶段。
 
+### 设备列表返回样例
+
+以下是 MCP 工具结果的脱敏节选。示例省略 `content`，其中的文本块也包含 MHS 结果的 JSON。成功响应可能附带 `update_notice`。用原始协议响应时，在 JSON-RPC 的 `result` 内查看这些字段。
+
+**成功，有可见设备**
+
+```json
+{
+  "isError": false,
+  "structuredContent": {
+    "ok": true,
+    "data": {
+      "devices": [
+        { "device_id": "example-device-001", "name": "示例温室设备", "model": "示例型号", "online": true }
+      ],
+      "total": 1,
+      "next_cursor": null
+    },
+    "simulation": false
+  }
+}
+```
+
+**成功，首页无可见设备**
+
+```json
+{
+  "isError": false,
+  "structuredContent": {
+    "ok": true,
+    "data": { "devices": [], "total": 0, "next_cursor": null },
+    "simulation": false
+  }
+}
+```
+
+**失败，分页参数超出范围（例如 `limit: 30`）**
+
+```json
+{
+  "isError": true,
+  "structuredContent": {
+    "ok": false,
+    "error": { "code": "invalid_arguments", "message": "limit 必须为 1～20" }
+  }
+}
+```
+
 ## 项目与单元棚
 
 温室资源按「项目 → 单元棚 → 设备」组织。设备列表、状态、历史和 CSV 导出均限于当前账号有权访问的设备。

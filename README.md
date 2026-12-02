@@ -11,17 +11,13 @@
 | 客户端 | 指南 |
 | --- | --- |
 | Codex | [接入指南](clients/codex.md) |
-| QwenWork（千问办公） | [接入指南](clients/qwenwork.md) |
-| WorkBuddy | [接入指南](clients/workbuddy.md) |
+| QwenWork（千问办公） | [桌面与网页端说明](clients/qwenwork.md) · [桌面 JSON](clients/qwenwork.json) |
+| WorkBuddy | [桌面接入指南](clients/workbuddy.md) · [桌面 JSON](clients/workbuddy.json) |
 | 豆包工作 | [桌面接入指南](clients/doubao.md)，端到端待验收 |
 
-### QwenWork
+## 手动添加
 
-桌面端已实测连接和调用工具。公开帮助文档暂未列出网页版自定义 MCP 入口。 [桌面与网页端接入说明](clients/qwenwork.md) · [桌面端 JSON 配置](clients/qwenwork.json)
-
-### 手动添加
-
-支持远程 MCP 的其他客户端可尝试使用以下参数。客户端需要支持 Streamable HTTP 和 OAuth，回调地址也需符合 MHS 的允许规则。
+其他客户端需要支持远程 Streamable HTTP 和 OAuth。生产已验证以下 HTTP 回环回调支持动态端口：`localhost:<端口>/callback`、`127.0.0.1:<端口>/callback` 和 `127.0.0.1:<端口>/oauth/callback`。其他回调请确认服务端是否已允许。
 
 机器可读参数以 [endpoints.json](endpoints.json) 为准。千问的 `streamable-http`、WorkBuddy 的 `streamableHttp` 和豆包工作的 `HTTP` 均指 Streamable HTTP。[客户端前置条件](docs/compatibility.md#接入前置条件)
 

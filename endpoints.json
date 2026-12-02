@@ -1,10 +1,21 @@
 {
+  "schema_version": 1,
   "name": "Deepplanting-MHS",
   "transport": "streamable-http",
   "url": "https://www.deepplanting.com/entrance/mhs/mcp",
   "auth": "oauth2",
   "scope": "mhs:read",
   "authorization_server": "https://www.deepplanting.com/entrance/mhs",
+  "authorization_endpoint": "https://www.deepplanting.com/entrance/mhs/oauth/authorize",
+  "token_endpoint": "https://www.deepplanting.com/entrance/mhs/oauth/token",
+  "resource_metadata": "https://www.deepplanting.com/.well-known/oauth-protected-resource/entrance/mhs/mcp",
   "registration_endpoint": "https://www.deepplanting.com/entrance/mhs/oauth/register",
+  "callback_rule": {
+    "loopback": [
+      { "scheme": "http", "host": "localhost", "path": "/callback", "port": "dynamic" },
+      { "scheme": "http", "host": "127.0.0.1", "path": "/callback", "port": "dynamic" },
+      { "scheme": "http", "host": "127.0.0.1", "path": "/oauth/callback", "port": "dynamic" }
+    ]
+  },
   "verified_at": "2026-12-02"
 }
